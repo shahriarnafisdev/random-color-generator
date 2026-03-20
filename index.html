@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Color Generator</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0dfff;
+  }
+
+  .card {
+    background: #f3f4f6;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .preview {
+    height: 120px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    background: #1c04fe;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .color-code {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    margin: 6px 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .generate {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+  }
+
+  .copy {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+
+  .copied {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #555;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎨 Color Generator</h1>
+
+  <div class="preview" id="preview"></div>
+
+  <div class="color-code" id="colorCode">#1C04FE</div>
+
+  <button class="generate" onclick="generateColor()">Generate Color</button>
+  <button class="copy" onclick="copyColor()">Copy Code</button>
+
+  <div class="copied" id="copiedText"></div>
+</div>
+
+<script>
+  const preview = document.getElementById("preview");
+  const colorCode = document.getElementById("colorCode");
+  const copiedText = document.getElementById("copiedText");
+
+  function generateColor() {
+    const hex = "#" + Math.floor(Math.random() * 16777215)
+      .toString(16)
+      .padStart(6, "0");
+
+    preview.style.background = hex;
+    colorCode.textContent = hex;
+    copiedText.textContent = "";
+  }
+
+  function copyColor() {
+    navigator.clipboard.writeText(colorCode.textContent);
+    copiedText.textContent = "Copied!";
+  }
+
+  // initial load
+  generateColor();
+</script>
+
+</body>
+</html>
